@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Content Reviewer preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,system-ui,sans-serif;background:#f1f2f4;color:#292a2e}
+.stage{display:flex;gap:20px;padding:28px;max-width:1180px;margin:auto;align-items:flex-start}
+.doc{flex:1;background:#fff;border-radius:12px;padding:40px 56px;box-shadow:0 1px 3px #0002}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:17px;margin:28px 0 8px}
+.by{display:flex;gap:8px;align-items:center;color:#505258;font-size:13px}
+.av{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:10px;font-weight:600;color:#fff;background:#8f7ee7}
+.hl{background:#fef7c8;border-radius:4px;padding:2px 4px}
+table{width:100%;border-collapse:collapse;border:1px solid #0b120e24;border-radius:8px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #0b120e14}th{background:#f8f8f8;color:#505258;font-weight:600}
+.chip{background:#f1f2f4;border-radius:4px;padding:2px 6px}
+ol{padding-left:20px;margin:0}
+.panel{width:360px;background:#f8f8f8;border-radius:12px;padding:16px;box-shadow:0 1px 3px #0002;position:sticky;top:20px}
+.ph{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:14px}
+.count{background:#e9f2fe;color:#1868db;border-radius:10px;padding:0 8px;font-size:12px}
+.hex{width:24px;height:24px;background:linear-gradient(135deg,#1868db,#af59e1);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.card{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid #0b120e14}
+.card.open{box-shadow:0 7px 14px #0102}
+.det{font-size:12px;color:#505258;margin-top:10px;border-top:1px solid #eee;padding-top:10px}
+.src{display:flex;gap:6px;margin-top:6px;font-size:12px}.src span{background:#f1f2f4;border-radius:4px;padding:1px 6px}
+.acts{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+.btn{border:0;border-radius:4px;padding:5px 10px;font-size:13px;background:#f1f2f4}.pri{background:#1868db;color:#fff}
+.foot{font-size:11px;color:#6b6e76;text-align:center;margin-top:8px}
+</style></head><body><div class="stage">
+<div class="doc">
+<h1>VitaFleet launch plan</h1><div class="by"><span class="av">RT</span>Renee Tian · 4 views</div>
+<h2>Launch goal</h2><p class="hl">Give dispatch managers one place to plan routes, track drivers and cut fuel spend, introduced to market as VitaFleet ahead of GA on July 30.</p>
+<h2>Positioning</h2><p>For regional carriers juggling spreadsheets and radio check-ins, VitaFleet turns live fleet data into same-day decisions.</p>
+<h2>Timeline</h2>
+<table><tr><th>Milestone</th><th>Owner</th><th>Target date</th></tr>
+<tr><td><span class="chip">🔗 Private beta</span></td><td>Liam Estrada</td><td>June 4</td></tr>
+<tr><td><span class="chip">🔗 Public beta</span></td><td>Mathew Bertrand</td><td>July 9</td></tr>
+<tr><td><span class="chip">🔗 General Availability</span></td><td>Aoife Bourke</td><td>August 13</td></tr></table>
+<h2>Launch KRs</h2><ol><li>Activate 20 logistics influencers across LinkedIn and YouTube</li><li class="hl">Publish launch content to reach 50,000 impressions by Aug 15</li><li>Convert 15 design-partner pilots into paid contracts</li></ol>
+<h2>Channels</h2><p>Owned blog and newsletter, LinkedIn, YouTube creator partners, and a booth at the Logistics Tech Summit in Chicago.</p>
+</div>
+<div class="panel">
+<div class="ph"><div class="hex"></div>Review suggestions <span class="count">3</span></div>
+<div class="card open">Show the July 30 launch date in a milestone table with dates from Jira.
+<div class="det">Jira has General Availability on August 13, not July 30, and the beta date has moved. A milestone table keeps the dates accurate.
+<div class="src"><span>Teamwork Graph</span><span>Jira: Fleet intelligence release</span></div><div class="src"><span>Confluence: Launch review</span></div></div>
+<div class="acts"><button class="btn">⋯</button><button class="btn">Discard</button><button class="btn pri">Accept</button></div></div>
+<div class="card">Lead the goal with VitaFleet so the delivery promise lands on the first read.</div>
+<div class="card">Lead the campaign KR with 50,000 impressions so it reads as a result, not a task.</div>
+<div class="foot">Uses AI. Verify results.</div>
+</div></div></body></html>
