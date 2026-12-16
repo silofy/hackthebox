@@ -9415,6 +9415,8 @@ body.lib-g #view-catalog > :not(#libDisc){display:none!important}
 #libDisc .g-img{background:radial-gradient(60% 75% at 50% 55%,hsl(var(--h) 65% 45% / .38),transparent 70%),radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1.2px) 0 0/14px 14px,linear-gradient(180deg,hsl(var(--h) 35% 16%),var(--surface-2));overflow:hidden}
 #libDisc .g-img img{width:auto;height:112px;max-width:70%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 #libDisc .g-card:hover .g-img img,#libDisc .g-card:hover .g-img .g-glyph{transform:scale(1.07)}
+#libDisc .g-blur{position:absolute;inset:-20%;background-size:cover;background-position:center;filter:blur(28px) saturate(1.4);opacity:.35}
+#libDisc .g-img img,#libDisc .g-img .g-glyph{position:relative}
 #libDisc .g-glyph{width:76px;height:76px;border-radius:20px;display:grid;place-items:center;background:hsl(var(--h) 55% 50% / .16);border:1px solid hsl(var(--h) 60% 60% / .35);transition:transform .35s}
 #libDisc .g-glyph .msym{font-size:38px;color:hsl(var(--h) 80% 72%)}
 #libDisc .g-type{display:flex;gap:4px;align-items:center;backdrop-filter:blur(6px)}
@@ -9465,18 +9467,19 @@ body.lib-g #view-catalog > :not(#libDisc){display:none!important}
     const g=glyph(i),gl='<span class=g-glyph><span class=msym>'+g+'</span></span>';
     return '<button class="g-card" style="--h:'+hue(i)+'" onclick="openItem(\''+i.id+'\')"><div class="g-img"><span class="g-type"><span class="msym">'+(ICON[i.type]||'apps')+'</span>'+esc(i.type)+'</span>'+
       (i.tier?'<span class="g-tier '+(i.tier==='Free'?'free':'vip')+'">'+esc(i.tier)+'</span>':'')+
-      (i.avatar&&i.type!=='Module'?'<img alt="" loading="lazy" src="'+esc(i.avatar)+'" onerror="this.outerHTML=\''+gl+'\'">':'<span class="g-glyph"><span class="msym">'+g+'</span></span>')+
+      (art(i)?'<span class="g-blur" style="background-image:url(\''+esc(art(i))+'\')"></span><img alt="" loading="lazy" src="'+esc(art(i))+'" onerror="this.outerHTML=\''+gl+'\'">':'<span class="g-glyph"><span class="msym">'+g+'</span></span>')+
       (i.progress>0?'<span class="g-bar"><i style="width:'+i.progress+'%"></i></span>':'')+
       '</div><div class="g-body"><div class="g-area-t">'+esc(areaOf(i)||'')+'</div><div class="g-t" style="margin-top:4px">'+esc(i.title)+'</div><div class="g-meta">'+diffEl(i)+'<span>· '+esc(String(i.time).toLowerCase())+'</span>'+(i.rating?'<span class="g-star"><span class="msym">star</span>'+i.rating+'</span>':'')+'</div></div></button>';}
   const CATH={offensive:355,defensive:215,purple:275,general:200};
   const hue=i=>{const h=typeof hueOfItem==='function'?hueOfItem(i):null;return h==null?(CATH[i.cat]??200):h;};
   const areaOf=i=>{const a=(i.areas||[])[0];return (typeof AREA_PARENT!=='undefined'&&AREA_PARENT[a])||a;};
   const glyph=i=>(typeof AREA_ICON!=='undefined'&&AREA_ICON[areaOf(i)])||ICON[i.type]||'apps';
+  const art=i=>(i.type==='Module'&&typeof modLogo==='function'&&modLogo(i.title))||i.avatar||'';
   const dv=i=>({'Very Easy':0,Easy:1,Medium:2,Hard:3,Insane:4}[i.diff]??2);
   const diffEl=i=>'<span class="dv-'+dv(i)+'"><span class="g-dot"></span> '+esc(i.diff)+'</span>';
   function mini(i,n){const ico=ICON[i.type]||'apps';
     const g=glyph(i);
-    return '<button class="g-mini" style="--h:'+hue(i)+'" onclick="openItem(\''+i.id+'\')">'+(n?'<span class="g-n">'+n+'</span>':'')+'<span class="g-mi">'+(i.avatar?'<img alt="" loading="lazy" src="'+esc(i.avatar)+'" onerror="this.outerHTML=\'<span class=msym>'+g+'</span>\'">':'<span class="msym">'+g+'</span>')+'</span>'+
+    return '<button class="g-mini" style="--h:'+hue(i)+'" onclick="openItem(\''+i.id+'\')">'+(n?'<span class="g-n">'+n+'</span>':'')+'<span class="g-mi">'+(art(i)?'<img alt="" loading="lazy" src="'+esc(art(i))+'" onerror="this.outerHTML=\'<span class=msym>'+g+'</span>\'">':'<span class="msym">'+g+'</span>')+'</span>'+
       '<span style="flex:1;min-width:0"><div class="g-t">'+esc(i.title)+'</div>'+(i.progress>0&&!n?'<div class="g-next">'+esc(i.next||i.type)+'</div><div class="g-pb"><i style="width:'+i.progress+'%"></i></div>':'<div class="g-meta" style="margin-top:3px">'+esc(i.type)+' · '+diffEl(i)+'</div>')+'</span>'+
       (i.progress>0&&!n?'<span class="g-pct">'+i.progress+'%</span>':n&&i.rating?'<span class="g-star"><span class="msym">star</span>'+i.rating+'</span>':'')+'</button>';}
   function list(title,items){return '<div><div class="g-sh"><h2>'+title+'</h2><button onclick="openGlobalDirectory()">See all →</button></div><div class="g-list">'+items.map((i,k)=>mini(i,k+1)).join('')+'</div></div>';}
