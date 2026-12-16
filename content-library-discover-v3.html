@@ -9394,7 +9394,21 @@ body.lib-g #view-catalog > :not(#libDisc){display:none!important}
 #libDisc .g-area span{font-size:12.5px;color:var(--muted-2)}
 #libDisc .g-empty{color:var(--muted);padding:40px 0;text-align:center}
 #libDisc .g-empty button{margin-top:12px;background:none;border:1px solid var(--line-2);color:var(--text);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
-@media (max-width:1100px){#libDisc .g-grid,#libDisc .g-areas{grid-template-columns:repeat(2,1fr)}}
+#libDisc .g-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#libDisc .g-mini{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line-l1);border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit;text-align:left;min-width:0}
+#libDisc .g-mini:hover{border-color:var(--line-2)}
+#libDisc .g-mi{width:32px;height:32px;flex:none;border-radius:6px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden}
+#libDisc .g-mi img{width:100%;height:100%;object-fit:cover}
+#libDisc .g-mi .msym{font-size:18px;color:var(--muted-2)}
+#libDisc .g-mini .g-t{font-size:13px}
+#libDisc .g-pb{height:2px;background:var(--line-l2);border-radius:2px;margin-top:5px;overflow:hidden}
+#libDisc .g-pb i{display:block;height:100%;background:var(--green)}
+#libDisc .g-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+#libDisc .g-list{display:grid}
+#libDisc .g-list .g-mini{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+#libDisc .g-list .g-mini:hover{background:var(--panel)}
+#libDisc .g-n{font:12px var(--fm);color:var(--muted-2);width:18px;flex:none}
+@media (max-width:1100px){#libDisc .g-strip{grid-template-columns:1fr 1fr}#libDisc .g-cols{grid-template-columns:1fr}#libDisc .g-grid,#libDisc .g-areas{grid-template-columns:repeat(2,1fr)}}
 </style>
 <script>
 (function(){
@@ -9413,6 +9427,10 @@ body.lib-g #view-catalog > :not(#libDisc){display:none!important}
       (i.avatar?'<img alt="" loading="lazy" src="'+esc(i.avatar)+'" onerror="this.outerHTML=\'<span class=msym>'+ico+'</span>\'">':'<span class="msym">'+ico+'</span>')+
       (i.progress>0?'<span class="g-bar"><i style="width:'+i.progress+'%"></i></span>':'')+
       '</div><div class="g-body"><div class="g-t">'+esc(i.title)+'</div><div class="g-meta">'+esc(i.diff)+' · '+esc(String(i.time).toLowerCase())+(i.rating?' · ★ '+i.rating:'')+'</div></div></button>';}
+  function mini(i,n){const ico=ICON[i.type]||'apps';
+    return '<button class="g-mini" onclick="openItem(\''+i.id+'\')">'+(n?'<span class="g-n">'+n+'</span>':'')+'<span class="g-mi">'+(i.avatar?'<img alt="" loading="lazy" src="'+esc(i.avatar)+'" onerror="this.outerHTML=\'<span class=msym>'+ico+'</span>\'">':'<span class="msym">'+ico+'</span>')+'</span>'+
+      '<span style="flex:1;min-width:0"><div class="g-t">'+esc(i.title)+'</div>'+(i.progress>0&&!n?'<div class="g-pb"><i style="width:'+i.progress+'%"></i></div>':'<div class="g-meta" style="margin-top:2px">'+esc(i.type)+' · '+esc(i.diff)+'</div>')+'</span></button>';}
+  function list(title,items){return '<div><div class="g-sh"><h2>'+title+'</h2><button onclick="openGlobalDirectory()">See all →</button></div><div class="g-list">'+items.map((i,k)=>mini(i,k+1)).join('')+'</div></div>';}
   function shelf(title,items,more){if(!items.length)return '';
     return '<section class="g-sec"><div class="g-sh"><h2>'+title+'</h2>'+(more?'<button onclick="'+more+'">See all →</button>':'')+'</div><div class="g-grid">'+items.slice(0,4).map(card).join('')+'</div></section>';}
   window.gType=t=>{S.type=t;renderDisc();};
@@ -9431,7 +9449,12 @@ body.lib-g #view-catalog > :not(#libDisc){display:none!important}
       const newest=[...fresh].sort((a,b)=>(a.added||999)-(b.added||999));
       const popular=[...fresh].sort((a,b)=>(b.rating||0)-(a.rating||0));
       const seen=new Set();const take=a=>a.filter(i=>!seen.has(i.id)).slice(0,4).map(i=>(seen.add(i.id),i));
-      body=shelf('Continue',take(started))+shelf('Picked for you',take(forYou),'openGlobalDirectory()')+shelf('New this month',take(newest),'openGlobalDirectory()')+shelf('Most popular',take(popular),'openGlobalDirectory()');
+      const cont=take(started);
+      body=(cont.length?'<section class="g-sec"><div class="g-sh"><h2>Continue</h2></div><div class="g-strip">'+cont.map(i=>mini(i)).join('')+'</div></section>':'')+
+        shelf('Picked for you',take(forYou),'openGlobalDirectory()');
+      const nw=newest.filter(i=>!seen.has(i.id)).slice(0,5);nw.forEach(i=>seen.add(i.id));
+      const pp=popular.filter(i=>!seen.has(i.id)).slice(0,5);
+      if(nw.length||pp.length)body+='<section class="g-sec g-cols">'+list('New this month',nw)+list('Most popular',pp)+'</section>';
       if(S.type==='All')body+='<section class="g-sec"><div class="g-sh"><h2>Browse by area</h2><button onclick="openGlobalDirectory()">All 212 →</button></div><div class="g-areas">'+
         AREAS.slice(0,8).map(a=>'<button class="g-area" onclick="openCategory(\''+a.name.replace(/'/g,"\\'")+'\')">'+esc(a.name)+'<span>'+ITEMS.filter(i=>inArea(i,a.name)).length+'</span></button>').join('')+'</div></section>';
     }
