@@ -9540,6 +9540,35 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 #libH .msym{font-family:'Material Symbols Outlined';font-weight:normal;line-height:1}
 #libH :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
 
+#libH .h-persona{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--line-2);border-radius:999px;padding:4px;margin:0 0 20px;font-size:12.5px}
+#libH .h-persona span{color:var(--muted-2);padding:0 8px 0 10px}
+#libH .h-persona button{border:0;background:none;border-radius:999px;padding:6px 12px;color:var(--muted);font-size:12.5px}
+#libH .h-persona button[aria-pressed=true]{background:var(--surface-2);color:var(--text)}
+#libH .h-doors.sm{grid-template-columns:repeat(3,1fr)}
+#libH .h-doors.sm .h-door{display:grid;grid-template-columns:130px 1fr;align-items:center;min-height:0}
+#libH .h-doors.sm .h-fan{height:110px}#libH .h-doors.sm .h-fan img{width:50px;height:50px}#libH .h-doors.sm .h-fan img:nth-child(2){width:62px;height:62px}
+#libH .h-doors.sm .h-dp{display:none}#libH .h-doors.sm .h-db{padding:16px 16px 16px 0}#libH .h-doors.sm .h-dr{border:0;margin-top:8px;padding:0}
+#libH .h-season{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:center;border:1px solid hsl(45 60% 50% / .25);border-radius:16px;padding:24px;background:radial-gradient(80% 140% at 0% 0%,hsl(45 70% 40% / .22),transparent 60%),var(--panel)}
+#libH .h-season .hd{display:grid;gap:8px;justify-items:start}
+#libH .h-season .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--gold)}
+#libH .h-season .live i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:hp 1.8s infinite}
+@keyframes hp{0%{box-shadow:0 0 0 0 hsl(45 90% 55% / .7)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){#libH .h-season .live i{animation:none}}
+#libH .h-season .hd b{font:600 22px/1.2 var(--fd)}
+#libH .h-season .hd p{margin:0;font-size:14px;color:var(--muted)}
+#libH .h-season .tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#libH .h-st2{display:flex;align-items:center;gap:16px;text-align:left;background:var(--surface);border:1px solid var(--line-l2);border-radius:14px;padding:14px;transition:border-color .2s}
+#libH .h-st2:hover{border-color:hsl(45 60% 55% / .6)}
+#libH .h-st2 .art{width:84px;height:84px;flex:none;display:grid;place-items:center;border-radius:12px;background:radial-gradient(circle,hsl(45 60% 40% / .25),transparent 70%)}
+#libH .h-st2 .art img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+#libH .h-st2 .b{flex:1;min-width:0}
+#libH .h-st2 small{font-size:12px;color:var(--muted-2)}
+#libH .h-st2 b{display:block;font-weight:500;font-size:17px;margin:2px 0 8px}
+#libH .h-st2 .stats{display:flex;gap:14px;font-size:12px;color:var(--muted-2);flex-wrap:wrap}
+#libH .h-st2 .stats em{font:600 14px var(--fm);font-style:normal;color:var(--text);margin-right:4px}
+#libH .h-st2 .play{flex:none;background:var(--gold);color:#1a1300;border-radius:10px;padding:9px 16px;font-weight:500;font-size:14px}
+@media (max-width:1100px){#libH .h-season{grid-template-columns:1fr}#libH .h-doors.sm{grid-template-columns:1fr}}
+@media (max-width:640px){#libH .h-season .tiles{grid-template-columns:1fr}#libH .h-st2 .play{display:none}}
 /* first step v2: hero + trail */
 #libH .h-fs{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
 #libH .h-fh{position:relative;overflow:hidden;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;text-align:left;border:1px solid hsl(var(--h) 40% 50% / .3);border-radius:16px;padding:28px;background:linear-gradient(110deg,hsl(var(--h) 45% 20% / .9),hsl(var(--h) 25% 12% / .95) 70%);transition:border-color .2s}
@@ -9933,10 +9962,14 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
       '<div class="h-db"><div class="h-dn">'+F.name+'<span class="msym">arrow_forward</span></div><div class="h-dp">'+F.purpose+'</div><div class="h-dr"><span><b>'+n+'</b> items</span><span class="h-certs">'+fieldCerts(f).slice(0,2).map(c=>'<span title="HTB '+c.code+' · '+esc(c.role)+'"><img alt="" src="'+esc(c.logo)+'" loading="lazy">'+c.code+'</span>').join('')+(fieldCerts(f).length>2?'<span class="more" title="'+fieldCerts(f).slice(2).map(c=>'HTB '+c.code).join(', ')+'">+'+(fieldCerts(f).length-2)+'</span>':'')+'</span></div></div></button>';}
   function fieldCerts(f){const by={purple:['CDSA','CAPE'],general:['CJCA']}[f];return (by?by.map(cert):CERTS.filter(c=>c.field===f)).filter(Boolean).slice(0,4);}
 
-  function eventBanner(f){const evs=(typeof HOME_SEASONALS!=='undefined'?HOME_SEASONALS:[]).map(e=>({e,i:ITEMS.find(x=>x.id===e.id)})).filter(x=>x.i);
-    const pick=f?evs.find(x=>inField(x.i,f))||null:evs[0];if(!pick)return '';const {e,i}=pick;
-    return '<button class="h-event" onclick="'+go(i.id)+'">'+img(art(i))+'<div><div class="k">'+esc(e.week)+' · Live season</div><div class="t">'+esc(i.title)+'</div><div class="s">'+esc(i.type)+' · '+esc(i.diff)+' · '+esc(parentOf(i)||'')+'</div></div>'+
-      '<div class="r"><span><b>'+e.points+'</b>points</span><span><b>'+esc(e.timeLeft)+'</b>left</span><span class="h-link">Play <span class="msym">arrow_forward</span></span></div></button>';}
+  function eventBanner(f){let evs=(typeof HOME_SEASONALS!=='undefined'?HOME_SEASONALS:[]).map(e=>({e,i:ITEMS.find(x=>x.id===e.id)})).filter(x=>x.i);
+    if(f)evs=evs.filter(x=>inField(x.i,f));if(!evs.length)return '';
+    const tile=({e,i})=>{const t=String(e.tasks||'0/0').split('/');return '<button class="h-st2" onclick="'+go(i.id)+'"><span class="art">'+img(art(i))+'</span>'+
+      '<span class="b"><small>'+esc(i.type)+' · '+esc(i.diff)+'</small><b>'+esc(i.title)+'</b>'+
+      '<span class="stats"><span><em>'+e.points+'</em>pts</span><span><em>'+esc(e.timeLeft)+'</em>left</span><span><em>'+t[0]+'/'+t[1]+'</em>'+(i.type==='Machine'?'flags':'tasks')+'</span></span></span>'+
+      '<span class="play">Play</span></button>';};
+    return '<div class="h-season"><div class="hd"><span class="live"><i></i>Live now</span><b>Season 8 · '+esc(evs[0].e.week)+'</b><p>New releases every week. Solve them while they’re live to earn season points and climb the ladder.</p><button class="h-link" onclick="openGlobalDirectory()">Season ladder <span class="msym">arrow_forward</span></button></div>'+
+      '<div class="tiles">'+evs.map(tile).join('')+'</div></div>';}
 
   function row(i){return '<button class="h-row" onclick="'+go(i.id)+'">'+img(art(i))+'<span style="min-width:0"><b>'+esc(i.title)+'</b><small><span>'+esc(i.type)+'</span>'+dv(i)+'</small></span><span class="tag">'+esc(parentOf(i)||'')+'</span></button>';}
   function card(i,h){return '<button class="h-card" style="--h:'+h+'" onclick="'+go(i.id)+'"><div class="h-sa"><span class="bl" style="background-image:url(\''+esc(art(i))+'\')"></span>'+img(art(i))+'<span class="h-sn">'+esc(i.type)+'</span></div><div class="h-sb"><div class="h-st">'+esc(i.title)+'</div><div class="h-sm">'+dv(i)+'<span>'+time(i)+'</span>'+(i.rating?'<span>★ '+i.rating+'</span>':'')+'</div></div></button>';}
@@ -9944,17 +9977,24 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
   function home(){
     const ints=(USER.intent||{}).interests||[],exp=(USER.intent||{}).experience||'';
     const guess=ints.some(n=>['Web Application','Enterprise Network','Active Directory','Vulnerability Assessment'].includes(n))?'offensive':'defensive';
-    const jf=S.jf||guess;
+    const jf=S.jf||guess,isNew=S.persona==='new';
     const fresh=ITEMS.filter(i=>art(i)&&!(i.progress>0)).sort((a,b)=>(a.added||999)-(b.added||999)).slice(0,6);
-    return cont()+
+    const seg='<div class="h-seg" role="group" aria-label="Field">'+ORDER.map(f=>'<button aria-pressed="'+(jf===f)+'" onclick="hJ(\''+f+'\')">'+FIELDS[f].name+'</button>').join('')+'</div>';
+    const persona='<div class="h-persona" role="group" aria-label="Prototype: view as"><span>Prototype · view as</span><button aria-pressed="'+!isNew+'" onclick="hPersona(\'returning\')">Returning learner</button><button aria-pressed="'+isNew+'" onclick="hPersona(\'new\')">New user</button></div>';
+    const newsec='<section class="h-sec"><div class="h-sh"><h2 class="h-h2">New this month</h2><button class="h-link" onclick="openGlobalDirectory()">All '+ITEMS.length+' items <span class="msym">arrow_forward</span></button></div><div class="h-list">'+fresh.map(row).join('')+'</div></section>';
+    if(isNew) return persona+
       '<h1 class="h-h2" style="margin-top:8px">What do you want to get good at?</h1>'+
       '<div class="h-doors" style="margin-top:16px">'+ORDER.map(door).join('')+'</div>'+
-      '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Your first step</h2></div>'+
-        '<div class="h-seg" role="group" aria-label="Field">'+ORDER.map(f=>'<button aria-pressed="'+(jf===f)+'" onclick="hJ(\''+f+'\')">'+FIELDS[f].name+'</button>').join('')+'</div></div>'+
+      '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Your first step</h2></div>'+seg+'</div>'+
         (jf===guess&&!S.jf&&ints.length?'<div style="margin:-4px 0 16px"><span class="h-why"><span class="msym">auto_awesome</span>Because you picked '+esc(ints.slice(0,2).join(' and '))+(exp?' · '+esc(exp):'')+'</span></div>':'')+
         journeyHTML(jf)+'</section>'+
-      '<section class="h-sec" style="margin-top:44px">'+eventBanner()+'</section>'+
-      '<section class="h-sec"><div class="h-sh"><h2 class="h-h2">New this month</h2><button class="h-link" onclick="openGlobalDirectory()">All '+ITEMS.length+' items <span class="msym">arrow_forward</span></button></div><div class="h-list">'+fresh.map(row).join('')+'</div></section>';}
+      '<section class="h-sec">'+eventBanner()+'</section>'+newsec;
+    const c=cert((USER.intent&&USER.intent.cert)||'CPTS');
+    return persona+cont()+
+      '<section class="h-sec" style="margin-top:8px"><div class="h-sh"><div><h2 class="h-h2">Next on your way to '+(c?'HTB '+c.code:'your goal')+'</h2><p>Picked from what you’ve finished and the certification you’re aiming for.</p></div></div>'+routeHTML(guess,null,FIELDS[guess].hue)+'</section>'+
+      '<section class="h-sec">'+eventBanner()+'</section>'+
+      '<section class="h-sec"><div class="h-sh"><h2 class="h-h2">Explore other fields</h2></div><div class="h-doors sm">'+ORDER.filter(f=>f!==guess).map(door).join('')+'</div></section>'+
+      newsec;}
 
   function hub(f){const F=FIELDS[f],pool=fieldItems(f),c=cert(F.cert);
     const cnt=t=>pool.filter(i=>i.type===t).length;
@@ -10008,6 +10048,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 
       (pop.length?'<section class="h-sec"><div class="h-sh"><h2 class="h-h2">Most loved in '+esc(n)+'</h2><button class="h-link" onclick="openCategory(\''+q(n)+'\')">All '+pool.length+' <span class="msym">arrow_forward</span></button></div><div class="h-list">'+pop.map(row).join('')+'</div></section>':'');}
   window.hAllTopics=()=>{S.allTopics=true;renderH();};
+  window.hPersona=v=>{S.persona=v;renderH();window.scrollTo(0,0);};
   window.hArea=n=>{S.allTopics=false;S.area=n;S.menu=false;const h='#/field/'+S.field+'/'+encodeURIComponent(n);if(location.hash!==h)history.pushState(null,'',h);renderH();window.scrollTo({top:0});};
   window.hField=f=>{S.field=f;S.area=null;S.menu=false;S.jf=null;const h=f?'#/field/'+f:'#/';if(location.hash!==h)history.pushState(null,'',h);renderH();window.scrollTo({top:0});};
   window.hJ=f=>{S.jf=f;renderH();};
