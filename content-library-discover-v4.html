@@ -2368,7 +2368,7 @@
   /* borderless: drop every element outline, keep fills + divider rules (backgrounds) */
   *{border-color:transparent!important}
   .hide{display:none!important}
-</style>
+#discoverScopeBar,#layoutToggle{display:none!important}</style>
 </head>
 <body data-view="home">
 
@@ -9540,6 +9540,34 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 #libH .msym{font-family:'Material Symbols Outlined';font-weight:normal;line-height:1}
 #libH :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
 
+/* continue v2: featured resume + rows */
+#libH .h-resume{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:8px 0 40px}
+#libH .h-rf{--h:200;position:relative;overflow:hidden;display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;text-align:left;border:1px solid hsl(var(--h) 40% 45% / .35);border-radius:16px;padding:20px;
+  background:linear-gradient(110deg,hsl(var(--h) 45% 22% / .85),hsl(var(--h) 25% 13% / .9) 65%);transition:border-color .2s,transform .2s}
+#libH .h-rf:hover{border-color:hsl(var(--h) 60% 60% / .7);transform:translateY(-2px)}
+#libH .h-rf .bl{position:absolute;inset:-40%;background-size:cover;background-position:center;filter:blur(50px) saturate(1.3);opacity:.25;pointer-events:none}
+#libH .h-rf .art{position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--p)*1%),rgba(255,255,255,.08) 0);}
+#libH .h-rf .art:before{content:'';position:absolute;inset:6px;border-radius:50%;background:hsl(var(--h) 30% 14%)}
+#libH .h-rf .art img{position:relative;width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+#libH .h-rf .art .pc{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font:600 12px var(--fm);background:var(--green);color:var(--green-ink);border-radius:999px;padding:3px 9px}
+#libH .h-rf .k{font-size:13px;color:hsl(var(--h) 25% 78%);display:flex;gap:8px;align-items:center}
+#libH .h-rf b{position:relative;display:block;font:600 22px/1.2 var(--fd);margin:6px 0 10px}
+#libH .h-rf .nx{position:relative;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:hsl(var(--h) 20% 86%);background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 12px}
+#libH .h-rf .nx .msym{font-size:18px;color:var(--green)}
+#libH .h-rf .nx small{display:block;font-size:12px;color:hsl(var(--h) 15% 65%);margin-bottom:2px}
+#libH .h-rf .go{position:relative;margin-top:14px;display:inline-flex;align-items:center;gap:6px;background:var(--green);color:var(--green-ink);border-radius:10px;padding:10px 16px;font-weight:500;font-size:14px}
+#libH .h-rl{border:1px solid var(--line-l1);border-radius:16px;background:var(--panel);padding:8px;display:flex;flex-direction:column}
+#libH .h-rl .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 6px;font-size:13px;color:var(--muted-2)}
+#libH .h-rr{display:flex;align-items:center;gap:14px;text-align:left;background:none;border:0;border-radius:10px;padding:10px;min-height:64px}
+#libH .h-rr:hover{background:var(--surface)}
+#libH .h-rr img,#libH .h-rr .h-ph{width:44px;height:44px;border-radius:10px;object-fit:contain;background:var(--surface-2);flex:none}
+#libH .h-rr b{font-weight:500;font-size:14.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#libH .h-rr small{font-size:12.5px;color:var(--muted-2);display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#libH .h-rr .bar{height:4px;border-radius:2px;background:var(--line-l2);margin-top:8px;overflow:hidden}
+#libH .h-rr .bar i{display:block;height:100%;background:var(--green)}
+#libH .h-rr .pc{font:12px var(--fm);color:var(--muted);flex:none;width:36px;text-align:right}
+@media (max-width:900px){#libH .h-resume{grid-template-columns:1fr}}
+@media (max-width:520px){#libH .h-rf{grid-template-columns:84px 1fr;gap:14px;padding:16px}#libH .h-rf .art{width:84px;height:84px}#libH .h-rf .art img{width:60px;height:60px}#libH .h-rf b{font-size:18px}}
 /* continue strip */
 #libH .h-cont{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:8px 0 36px;padding-bottom:2px}
 #libH .h-ci{flex:1 0 220px;display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line-l1);border-radius:10px;padding:10px 12px;text-align:left;min-height:56px}
@@ -9573,6 +9601,9 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 #libH .h-dr{margin-top:auto;font-size:12.5px;color:hsl(var(--h) 20% 70%);display:flex;justify-content:space-between;gap:8px;border-top:1px solid hsl(var(--h) 40% 50% / .2);padding-top:12px}
 #libH .h-dr span:first-child{white-space:nowrap}
 #libH .h-dr span:last-child{text-align:right}
+#libH .h-certs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#libH .h-certs span{display:inline-flex;align-items:center;gap:5px;font:500 11px var(--fm);color:hsl(var(--h) 40% 85%);background:rgba(0,0,0,.25);border:1px solid hsl(var(--h) 40% 60% / .25);border-radius:7px;padding:3px 7px 3px 3px}
+#libH .h-certs img{width:26px;height:26px;object-fit:contain;border-radius:4px}
 #libH .h-dr b{font-weight:500;color:hsl(var(--h) 60% 85%)}
 
 /* journey */
@@ -9744,8 +9775,8 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
   #libH .h-h1{font-size:30px}
   #libH .h-sec{margin-top:44px}
   #libH .h-doors{gap:10px}
-  #libH .h-door{min-height:220px}#libH .h-fan{height:100px}#libH .h-fan img{width:54px;height:54px}#libH .h-fan img:nth-child(2){width:64px;height:64px}
-  #libH .h-db{padding:2px 14px 14px}#libH .h-dn{font-size:17px}#libH .h-dp{font-size:12.5px}#libH .h-dr span:last-child{display:none}
+  #libH .h-door{min-height:220px}#libH .h-certs span:nth-child(n+3){display:none}#libH .h-fan{height:100px}#libH .h-fan img{width:54px;height:54px}#libH .h-fan img:nth-child(2){width:64px;height:64px}
+  #libH .h-db{padding:2px 14px 14px}#libH .h-dn{font-size:17px}#libH .h-dp{font-size:12.5px}
   #libH .h-jrn,#libH .h-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
   #libH .h-jrn > *,#libH .h-cards > *{flex:0 0 78%;scroll-snap-align:start}
   #libH .h-jrn:before{display:none}
@@ -9847,11 +9878,24 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 
   function cont(){const it=ITEMS.filter(i=>i.progress>0&&i.progress<100).sort((a,b)=>b.progress-a.progress).slice(0,4);
     if(!it.length)return '';
+    const f=it[0],rest=it.slice(1),fh=(typeof hueOfItem==='function'&&hueOfItem(f))??({offensive:355,defensive:215,general:168}[f.cat]??200);
+    const left=i=>{const m=String(i.time||'').match(/(\d+)\s*(HR|HRS|MIN|DAY|DAYS|WEEK|WEEKS)/i);if(!m)return '';const u=m[2].toUpperCase(),h=(u.startsWith('HR')?+m[1]:u.startsWith('MIN')?m[1]/60:u.startsWith('DAY')?m[1]*8:m[1]*20)*(100-i.progress)/100;return h<1?Math.max(5,Math.round(h*60))+' min left':'~'+Math.round(h)+' hr left';};
+    const nxt=i=>i.next||({Machine:'Next: escalate to root',Sherlock:'Next: answer the remaining questions',Module:'Next: continue the next section'}[i.type]||'Pick up where you stopped');
+    return '<section aria-label="Continue" class="h-resume">'+
+      '<button class="h-rf" style="--h:'+fh+'" onclick="'+go(f.id)+'"><span class="bl" style="background-image:url(\''+esc(art(f))+'\')"></span>'+
+        '<span class="art" style="--p:'+f.progress+'">'+img(art(f))+'<span class="pc">'+f.progress+'%</span></span>'+
+        '<span style="position:relative;min-width:0"><span class="k">Jump back in · '+esc(f.type)+' · '+left(f)+'</span><b>'+esc(f.title)+'</b>'+
+        '<span class="nx"><span class="msym">flag</span><span><small>Up next</small>'+esc(nxt(f))+'</span></span><span class="go">Resume <span class="msym" style="font-size:18px">play_arrow</span></span></span></button>'+
+      '<div class="h-rl"><div class="hd"><span>Also in progress</span><button class="h-link" style="font-size:13px;padding:0" onclick="openGlobalDirectory()">See all</button></div>'+
+        rest.map(i=>'<button class="h-rr" onclick="'+go(i.id)+'">'+img(art(i))+'<span style="flex:1;min-width:0"><b>'+esc(i.title)+'</b><small>'+esc(i.type)+' · '+left(i)+'</small><span class="bar" style="display:block"><i style="width:'+i.progress+'%"></i></span></span><span class="pc">'+i.progress+'%</span></button>').join('')+'</div></section>';
+  }
+  function contOld(){const it=[];if(!it.length)return '';
     return '<span class="h-clabel">Continue</span><div class="h-cont" style="margin-top:34px">'+it.map(i=>'<button class="h-ci" onclick="'+go(i.id)+'">'+img(art(i))+'<span style="flex:1;min-width:0"><b>'+esc(i.title)+'</b><i><s style="width:'+i.progress+'%"></s></i></span><em>'+i.progress+'%</em></button>').join('')+'</div>';}
 
   function door(f){const F=FIELDS[f],n=fieldItems(f).length,src=fan(f,3);
     return '<button class="h-door" style="--h:'+F.hue+'" onclick="hField(\''+f+'\')" aria-label="'+F.name+', '+n+' items"><div class="h-fan">'+[src[1],src[0],src[2]].filter(Boolean).map(s=>img(s)).join('')+'</div>'+
-      '<div class="h-db"><div class="h-dn">'+F.name+'<span class="msym">arrow_forward</span></div><div class="h-dp">'+F.purpose+'</div><div class="h-dr"><span><b>'+n+'</b> items</span><span>'+F.roles.slice(0,2).join(' · ')+'</span></div></div></button>';}
+      '<div class="h-db"><div class="h-dn">'+F.name+'<span class="msym">arrow_forward</span></div><div class="h-dp">'+F.purpose+'</div><div class="h-dr"><span><b>'+n+'</b> items</span><span class="h-certs">'+fieldCerts(f).map(c=>'<span title="HTB '+c.code+' · '+esc(c.role)+'"><img alt="" src="'+esc(c.logo)+'" loading="lazy">'+c.code+'</span>').join('')+'</span></div></div></button>';}
+  function fieldCerts(f){const by={purple:['CDSA','CAPE'],general:['CJCA']}[f];return (by?by.map(cert):CERTS.filter(c=>c.field===f)).filter(Boolean).slice(0,4);}
 
   function eventBanner(f){const evs=(typeof HOME_SEASONALS!=='undefined'?HOME_SEASONALS:[]).map(e=>({e,i:ITEMS.find(x=>x.id===e.id)})).filter(x=>x.i);
     const pick=f?evs.find(x=>inField(x.i,f))||null:evs[0];if(!pick)return '';const {e,i}=pick;
@@ -11878,16 +11922,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
   .fanpack:focus-visible .fp-c{transform:translateY(-12px) scale(1.05)}
   .fanpack:focus-visible .fp-r{transform:translateX(54px) rotate(11deg) scale(.96)}
 </style>
-<div class="usermode usermode-fab" id="layoutToggle" title="Library layout">
-  <button data-l="A" onclick="setLibLayout('A')">Option A</button>
-  <button data-l="B" onclick="setLibLayout('B')">Option B</button>
-  <button data-l="C" onclick="setLibLayout('C')">Option C</button>
-  <button data-l="D" onclick="setLibLayout('D')">Option D</button>
-  <button data-l="E" onclick="setLibLayout('E')">Option E</button>
-  <button data-l="F" onclick="setLibLayout('F')">Option F</button>
-  <button data-l="G" onclick="setLibLayout('G')">G</button>
-  <button class="active" data-l="H" onclick="setLibLayout('H')">H · Home + hubs</button>
-</div>
+
 
 
 
