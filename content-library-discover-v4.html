@@ -9601,7 +9601,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 #libH .h-dr{margin-top:auto;font-size:12.5px;color:hsl(var(--h) 20% 70%);display:flex;justify-content:space-between;gap:8px;border-top:1px solid hsl(var(--h) 40% 50% / .2);padding-top:12px}
 #libH .h-dr span:first-child{white-space:nowrap}
 #libH .h-dr span:last-child{text-align:right}
-#libH .h-certs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+#libH .h-certs .more{padding:3px 8px}#libH .h-certs{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-end}
 #libH .h-certs span{display:inline-flex;align-items:center;gap:5px;font:500 11px var(--fm);color:hsl(var(--h) 40% 85%);background:rgba(0,0,0,.25);border:1px solid hsl(var(--h) 40% 60% / .25);border-radius:7px;padding:3px 7px 3px 3px}
 #libH .h-certs img{width:26px;height:26px;object-fit:contain;border-radius:4px}
 #libH .h-dr b{font-weight:500;color:hsl(var(--h) 60% 85%)}
@@ -9894,7 +9894,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 
   function door(f){const F=FIELDS[f],n=fieldItems(f).length,src=fan(f,3);
     return '<button class="h-door" style="--h:'+F.hue+'" onclick="hField(\''+f+'\')" aria-label="'+F.name+', '+n+' items"><div class="h-fan">'+[src[1],src[0],src[2]].filter(Boolean).map(s=>img(s)).join('')+'</div>'+
-      '<div class="h-db"><div class="h-dn">'+F.name+'<span class="msym">arrow_forward</span></div><div class="h-dp">'+F.purpose+'</div><div class="h-dr"><span><b>'+n+'</b> items</span><span class="h-certs">'+fieldCerts(f).map(c=>'<span title="HTB '+c.code+' · '+esc(c.role)+'"><img alt="" src="'+esc(c.logo)+'" loading="lazy">'+c.code+'</span>').join('')+'</span></div></div></button>';}
+      '<div class="h-db"><div class="h-dn">'+F.name+'<span class="msym">arrow_forward</span></div><div class="h-dp">'+F.purpose+'</div><div class="h-dr"><span><b>'+n+'</b> items</span><span class="h-certs">'+fieldCerts(f).map(c=>'<span title="HTB '+c.code+' · '+esc(c.role)+'"><img alt="" src="'+esc(c.logo)+'" loading="lazy">'+c.code+'</span>').join('')+(fieldCerts(f).length>2?'<span class="more" title="'+fieldCerts(f).slice(2).map(c=>'HTB '+c.code).join(', ')+'">+'+(fieldCerts(f).length-2)+'</span>':'')+'</span></div></div></button>';}
   function fieldCerts(f){const by={purple:['CDSA','CAPE'],general:['CJCA']}[f];return (by?by.map(cert):CERTS.filter(c=>c.field===f)).filter(Boolean).slice(0,4);}
 
   function eventBanner(f){const evs=(typeof HOME_SEASONALS!=='undefined'?HOME_SEASONALS:[]).map(e=>({e,i:ITEMS.find(x=>x.id===e.id)})).filter(x=>x.i);
