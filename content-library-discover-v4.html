@@ -9540,6 +9540,34 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 #libH .msym{font-family:'Material Symbols Outlined';font-weight:normal;line-height:1}
 #libH :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
 
+/* first step v2: hero + trail */
+#libH .h-fs{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+#libH .h-fh{position:relative;overflow:hidden;display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;text-align:left;border:1px solid hsl(var(--h) 40% 50% / .3);border-radius:16px;padding:28px;background:linear-gradient(110deg,hsl(var(--h) 45% 20% / .9),hsl(var(--h) 25% 12% / .95) 70%);transition:border-color .2s}
+#libH .h-fh:hover{border-color:hsl(var(--h) 60% 60% / .7)}
+#libH .h-fh .bl{position:absolute;inset:-40%;background-size:cover;background-position:center;filter:blur(60px) saturate(1.4);opacity:.3}
+#libH .h-fh .art{position:relative;aspect-ratio:1;border-radius:14px;background:rgba(0,0,0,.25);display:grid;place-items:center;overflow:hidden}
+#libH .h-fh .art img{width:100%;height:100%;object-fit:cover}
+#libH .h-fh .tx{position:relative;display:grid;gap:10px;justify-items:start}
+#libH .h-fh .k{font-size:13px;color:hsl(var(--h) 30% 78%)}
+#libH .h-fh b{font:600 26px/1.15 var(--fd)}
+#libH .h-fh p{margin:0;font-size:15px;color:hsl(var(--h) 15% 80%);max-width:46ch}
+#libH .h-fh .mt{display:flex;gap:12px;font-size:13px;color:hsl(var(--h) 15% 70%)}
+#libH .h-fh .go{margin-top:6px;display:inline-flex;gap:6px;align-items:center;background:var(--green);color:var(--green-ink);border-radius:10px;padding:11px 18px;font-weight:500;font-size:14px}
+#libH .h-fh .go .msym{font-size:18px}
+#libH .h-fr{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line-l1);border-radius:16px;background:var(--panel);padding:16px}
+#libH .h-fr .hd{font-size:13px;color:var(--muted-2);padding:0 4px 2px}
+#libH .h-fn{position:relative;display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:1px solid var(--line-l2);border-radius:12px;padding:12px;min-height:76px}
+#libH .h-fn:hover{border-color:var(--line-2)}
+#libH .h-fn .n{position:absolute;left:-8px;top:-8px;width:22px;height:22px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-2);display:grid;place-items:center;font:600 11px var(--fm);color:var(--muted)}
+#libH .h-fn img,#libH .h-fn .h-ph{width:52px;height:52px;border-radius:10px;object-fit:contain;flex:none}
+#libH .h-fn small{font-size:12px;color:var(--muted-2);display:block}
+#libH .h-fn b{font-weight:500;font-size:15px;display:block;margin:2px 0}
+#libH .h-fn em{font-style:normal;font-size:12.5px;color:var(--muted-2)}
+#libH .h-fn>.msym{margin-left:auto;color:var(--muted-2)}
+#libH .h-fr .why{margin-top:auto;display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted-2);padding:4px}
+#libH .h-fr .why .msym{font-size:16px}
+@media (max-width:900px){#libH .h-fs{grid-template-columns:1fr}}
+@media (max-width:560px){#libH .h-fh{grid-template-columns:1fr;padding:20px;gap:16px}#libH .h-fh .art{max-width:140px}#libH .h-fh b{font-size:21px}}
 /* continue v2: featured resume + rows */
 #libH .h-resume{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:8px 0 40px}
 #libH .h-rf{--h:200;position:relative;overflow:hidden;display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center;text-align:left;border:1px solid hsl(var(--h) 40% 45% / .35);border-radius:16px;padding:20px;
@@ -9775,7 +9803,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
   #libH .h-h1{font-size:30px}
   #libH .h-sec{margin-top:44px}
   #libH .h-doors{gap:10px}
-  #libH .h-door{min-height:220px}#libH .h-certs span:nth-child(n+3){display:none}#libH .h-fan{height:100px}#libH .h-fan img{width:54px;height:54px}#libH .h-fan img:nth-child(2){width:64px;height:64px}
+  #libH .h-door{min-height:220px}#libH .h-fan{height:100px}#libH .h-fan img{width:54px;height:54px}#libH .h-fan img:nth-child(2){width:64px;height:64px}
   #libH .h-db{padding:2px 14px 14px}#libH .h-dn{font-size:17px}#libH .h-dp{font-size:12.5px}
   #libH .h-jrn,#libH .h-cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
   #libH .h-jrn > *,#libH .h-cards > *{flex:0 0 78%;scroll-snap-align:start}
@@ -9870,11 +9898,19 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
     return '<button class="h-step" onclick="'+onclick+'"><div class="h-sa">'+(src?'<span class="bl" style="background-image:url(\''+esc(src)+'\')"></span>':'')+img(src)+
       '<span class="h-sn"><span class="msym">'+icon+'</span>'+n+' · '+label+'</span></div><div class="h-sb"><div class="h-st">'+esc(title)+'</div><div class="h-sd">'+desc+'</div><div class="h-sm">'+meta+'</div></div></button>';}
   function journeyHTML(f,area){const j=journey(f,area),F=FIELDS[f];if(!j.m||!j.p)return '';
-    return '<div class="h-jrn" style="--h:'+F.hue+'">'+
-      step('01','Learn','menu_book',j.m.title,'Academy module. '+esc((j.m.learn||[])[0]||'Build the theory first.'),'<span>Module</span>'+dv(j.m)+'<span>'+time(j.m)+'</span>',art(j.m),go(j.m.id))+
-      step('02','Practice','terminal',j.p.title,'Labs '+esc(j.p.type.toLowerCase())+'. Use it on a live target.','<span>'+esc(j.p.type)+'</span>'+dv(j.p)+'<span>'+time(j.p)+'</span>',art(j.p),go(j.p.id))+
-      (j.c?step('03','Prove','workspace_premium','HTB '+j.c.code,'Certify as a '+esc(j.c.role)+'.','<span>Certification</span><span>Exam · practical</span>',j.c.logo,"openCertPeek('"+j.c.code+"')"):'')+
-      '</div>'+(j.shared?'<div class="h-link-why"><span class="msym">link</span>Linked because both cover <b style="color:var(--muted);font-weight:500">&nbsp;'+esc(j.shared)+'</b></div>':'');}
+    const m=j.m,p=j.p,c=j.c;
+    const nx=(n,lbl,i,src,t,sub,on)=>'<button class="h-fn" onclick="'+on+'"><span class="n">'+n+'</span>'+img(src)+'<span style="min-width:0"><small>'+lbl+'</small><b>'+esc(t)+'</b><em>'+sub+'</em></span><span class="msym">chevron_right</span></button>';
+    return '<div class="h-fs" style="--h:'+F.hue+'">'+
+      '<button class="h-fh" onclick="'+go(m.id)+'"><span class="bl" style="background-image:url(\''+esc(art(m))+'\')"></span>'+
+        '<span class="art">'+img(art(m))+'</span>'+
+        '<span class="tx"><span class="k">Step 1 of 3 · Academy module</span><b>'+esc(m.title)+'</b><p>'+esc((m.learn||[])[0]||'Build the theory first.')+'</p>'+
+        '<span class="mt">'+dv(m)+'<span>'+time(m)+'</span>'+(m.rating?'<span>★ '+m.rating+'</span>':'')+'</span>'+
+        '<span class="go">Start module <span class="msym">arrow_forward</span></span></span></button>'+
+      '<div class="h-fr"><span class="hd">Then</span>'+
+        nx(2,'Practise on a live target',p,art(p),p.title,esc(p.type)+' · '+esc(p.diff)+' · '+time(p),go(p.id))+
+        (c?nx(3,'Prove it',c,c.logo,'HTB '+c.code+' exam','Certify as a '+esc(c.role),"openCertPeek('"+c.code+"')"):'')+
+        (j.shared?'<span class="why"><span class="msym">link</span>Chosen because both cover '+esc(j.shared)+'</span>':'')+
+      '</div></div>';}
 
   function cont(){const it=ITEMS.filter(i=>i.progress>0&&i.progress<100).sort((a,b)=>b.progress-a.progress).slice(0,4);
     if(!it.length)return '';
@@ -9894,7 +9930,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 
   function door(f){const F=FIELDS[f],n=fieldItems(f).length,src=fan(f,3);
     return '<button class="h-door" style="--h:'+F.hue+'" onclick="hField(\''+f+'\')" aria-label="'+F.name+', '+n+' items"><div class="h-fan">'+[src[1],src[0],src[2]].filter(Boolean).map(s=>img(s)).join('')+'</div>'+
-      '<div class="h-db"><div class="h-dn">'+F.name+'<span class="msym">arrow_forward</span></div><div class="h-dp">'+F.purpose+'</div><div class="h-dr"><span><b>'+n+'</b> items</span><span class="h-certs">'+fieldCerts(f).map(c=>'<span title="HTB '+c.code+' · '+esc(c.role)+'"><img alt="" src="'+esc(c.logo)+'" loading="lazy">'+c.code+'</span>').join('')+(fieldCerts(f).length>2?'<span class="more" title="'+fieldCerts(f).slice(2).map(c=>'HTB '+c.code).join(', ')+'">+'+(fieldCerts(f).length-2)+'</span>':'')+'</span></div></div></button>';}
+      '<div class="h-db"><div class="h-dn">'+F.name+'<span class="msym">arrow_forward</span></div><div class="h-dp">'+F.purpose+'</div><div class="h-dr"><span><b>'+n+'</b> items</span><span class="h-certs">'+fieldCerts(f).slice(0,2).map(c=>'<span title="HTB '+c.code+' · '+esc(c.role)+'"><img alt="" src="'+esc(c.logo)+'" loading="lazy">'+c.code+'</span>').join('')+(fieldCerts(f).length>2?'<span class="more" title="'+fieldCerts(f).slice(2).map(c=>'HTB '+c.code).join(', ')+'">+'+(fieldCerts(f).length-2)+'</span>':'')+'</span></div></div></button>';}
   function fieldCerts(f){const by={purple:['CDSA','CAPE'],general:['CJCA']}[f];return (by?by.map(cert):CERTS.filter(c=>c.field===f)).filter(Boolean).slice(0,4);}
 
   function eventBanner(f){const evs=(typeof HOME_SEASONALS!=='undefined'?HOME_SEASONALS:[]).map(e=>({e,i:ITEMS.find(x=>x.id===e.id)})).filter(x=>x.i);
@@ -9913,7 +9949,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
     return cont()+
       '<h1 class="h-h2" style="margin-top:8px">What do you want to get good at?</h1>'+
       '<div class="h-doors" style="margin-top:16px">'+ORDER.map(door).join('')+'</div>'+
-      '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Your first step</h2><p>Learn it, practise it, prove it — three real pieces of content that build on each other.</p></div>'+
+      '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Your first step</h2></div>'+
         '<div class="h-seg" role="group" aria-label="Field">'+ORDER.map(f=>'<button aria-pressed="'+(jf===f)+'" onclick="hJ(\''+f+'\')">'+FIELDS[f].name+'</button>').join('')+'</div></div>'+
         (jf===guess&&!S.jf&&ints.length?'<div style="margin:-4px 0 16px"><span class="h-why"><span class="msym">auto_awesome</span>Because you picked '+esc(ints.slice(0,2).join(' and '))+(exp?' · '+esc(exp):'')+'</span></div>':'')+
         journeyHTML(jf)+'</section>'+
