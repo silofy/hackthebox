@@ -9688,6 +9688,53 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 #libH .h-hero.sm .h-hfan{height:170px}
 #libH .h-hero.sm .h-hfan img{transform:scale(.8)}
 @media (max-width:1100px){#libH .h-topics{grid-template-columns:1fr 1fr}}
+/* --- inner-page rebuild: compact hero, chips, route + sticky cert --- */
+#libH .h-hero{padding:28px 32px;grid-template-columns:1.6fr 1fr;gap:24px}
+#libH .h-hero .h-h1{font-size:34px;margin:6px 0 8px}
+#libH .h-hero .h-lede{font-size:15px}
+#libH .h-hero .h-hfan{height:170px}
+#libH .h-hero .h-hfan img{transform-origin:center;scale:.78}
+#libH .h-hero .h-facts{margin-top:18px}
+#libH .h-hero .h-roles{margin-top:14px}
+#libH .h-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#libH .h-chips button{border:1px solid var(--line-l2);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13.5px;color:var(--text);min-height:38px;display:inline-flex;gap:8px;align-items:center}
+#libH .h-chips button:hover{border-color:var(--line-2)}
+#libH .h-chips button span{font:12px var(--fm);color:var(--muted-2)}
+#libH .h-route{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+#libH .h-steps{display:grid;gap:0;position:relative}
+#libH .h-phase{font:500 12px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);display:flex;align-items:center;gap:8px;padding:18px 0 10px}
+#libH .h-phase:first-child{padding-top:0}
+#libH .h-phase .msym{font-size:16px;color:hsl(var(--h) 70% 72%)}
+#libH .h-ri{position:relative;display:flex;align-items:center;gap:16px;text-align:left;background:var(--surface);border:1px solid var(--line-l2);border-radius:12px;padding:12px 16px;margin-bottom:8px;min-height:72px;transition:border-color .2s}
+#libH .h-ri:hover{border-color:var(--line-2)}
+#libH .h-ri.here{border-color:hsl(var(--h) 70% 60% / .75);box-shadow:0 0 0 3px hsl(var(--h) 70% 55% / .15)}
+#libH .h-ri .h-here{position:absolute;top:-11px;left:16px;font:500 11px var(--fm);letter-spacing:.06em;text-transform:uppercase;background:hsl(var(--h) 70% 60%);color:#0b111c;border-radius:6px;padding:3px 8px}
+#libH .h-ri img,#libH .h-ri .h-ph{width:48px;height:48px;border-radius:10px;object-fit:contain;background:var(--surface-2);flex:none}
+#libH .h-ri b{font-weight:500;font-size:15px;display:block}
+#libH .h-ri small{font-size:13px;color:var(--muted-2);display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
+#libH .h-ri .st{margin-left:auto;flex:none;font:12px var(--fm);color:var(--muted-2);display:flex;align-items:center;gap:8px}
+#libH .h-ring{width:28px;height:28px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--line-l2) 0);display:grid;place-items:center}
+#libH .h-ring:after{content:'';width:20px;height:20px;border-radius:50%;background:var(--surface)}
+#libH .h-ri.exam{background:linear-gradient(90deg,hsl(var(--h) 50% 30% / .25),transparent 60%),var(--surface)}
+#libH .h-aside{position:sticky;top:140px;border:1px solid var(--line-l2);border-radius:16px;overflow:hidden;background:var(--surface)}
+#libH .h-aside .top{height:170px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--surface-2)}
+#libH .h-aside .top .bl{position:absolute;inset:-25%;background-size:cover;background-position:center;filter:blur(30px) saturate(1.4);opacity:.5}
+#libH .h-aside .top img{position:relative;max-height:120px;max-width:80%;object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.55))}
+#libH .h-aside .bd{padding:18px 20px 20px;display:grid;gap:10px}
+#libH .h-aside .k{font:500 11.5px var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+#libH .h-aside b{font:500 20px var(--fd)}
+#libH .h-aside p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.45}
+#libH .h-aside ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px;color:var(--muted)}
+#libH .h-aside li{display:flex;gap:8px}#libH .h-aside li .msym{font-size:17px;color:var(--green)}
+#libH .h-aside .h-cta{margin:6px 0 0;text-align:center;display:block;width:100%}
+#libH .h-aside .alt{background:none;border:0;color:var(--muted);font-size:13.5px;padding:6px 0}
+#libH .h-aside .alt:hover{color:var(--text)}
+#libH .h-rowcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#libH .h-spec{min-height:0;padding:18px}
+#libH .h-spec .ic{width:40px;height:40px}
+@media (max-width:1100px){#libH .h-route{grid-template-columns:1fr}#libH .h-aside{position:static}#libH .h-rowcards{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){#libH .h-hero{padding:22px}#libH .h-hero .h-h1{font-size:28px}#libH .h-chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;scrollbar-width:none}#libH .h-chips button{flex:none}#libH .h-ri .st span{display:none}
+  #libH .h-spec{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px;padding:14px}#libH .h-spec p{display:none}#libH .h-spec b{font-size:16px;flex:1}#libH .h-spec .ft{margin:0;width:auto;gap:10px}#libH .h-spec .av{display:none}}
 @media (max-width:720px){#libH .h-topics{grid-template-columns:1fr}#libH .h-hero.sm{padding:24px}}
 @media (max-width:1100px){
   #libH .h-doors,#libH .h-specs{grid-template-columns:1fr 1fr}
@@ -9747,7 +9794,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
     if(a.length<n)a=a.concat(pool.filter(i=>art(i)&&!a.includes(i)));
     return a.slice(0,n).map(art);};
   const cert=code=>CERTS.find(c=>c.code===code);
-  const img=(src,cls)=>src?'<img alt="" loading="lazy" src="'+esc(src)+'" onerror="this.outerHTML=\'<span class=h-ph style=display:grid;place-items:center><span class=msym style=color:var(--muted-2)>image</span></span>\'"'+(cls?' class="'+cls+'"':'')+'>':'<span class="h-ph"></span>';
+  const img=(src,cls)=>src?'<img alt="" loading="lazy" src="'+esc(src)+'" onerror="this.outerHTML=\'<span class=h-ph style=display:grid;place-items:center><span class=msym style=color:var(--muted-2)>image</span></span>\'"'+(cls?' class="'+cls+'"':'')+'>':'<span class="h-ph" style="display:grid;place-items:center"><span class="msym" style="color:var(--muted-2);font-size:22px">menu_book</span></span>';
   const time=i=>String(i.time||'').toLowerCase();
   const go=id=>'openItem(\''+id+'\')';
 
@@ -9762,6 +9809,32 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
     for(const m of mods){const p=prac.find(x=>(x.areas||[]).some(a=>(m.areas||[]).includes(a)));
       if(p){const shared=(p.areas||[]).find(a=>(m.areas||[]).includes(a));return {m,p,shared,c:cert(FIELDS[f].cert)};}}
     return {m:mods[0],p:prac[0],shared:null,c:cert(FIELDS[f].cert)};}
+  function route(f,area){
+    const inA=i=>!area||inArea(i,area);
+    const pool=fieldItems(f).filter(inA);
+    const pTypes=f==='defensive'?['Sherlock']:f==='general'?['Machine','Sherlock']:f==='purple'?['Machine','Sherlock']:['Machine'];
+    const mods=pool.filter(i=>i.type==='Module'&&dvn(i)<=2).sort((a,b)=>(!!art(b)-!!art(a))||dvn(a)-dvn(b)||byRating(a,b)).slice(0,3);
+    const areas=new Set(mods.flatMap(m=>m.areas||[]));
+    let prac=ITEMS.filter(i=>pTypes.includes(i.type)&&i.avatar&&dvn(i)<=2&&(f==='general'||inField(i,f))&&inA(i));
+    prac=prac.sort((a,b)=>((b.areas||[]).some(x=>areas.has(x))-(a.areas||[]).some(x=>areas.has(x)))||dvn(a)-dvn(b)||byRating(a,b)).slice(0,2);
+    const cc=(area&&typeof AREA_CERT!=='undefined'&&AREA_CERT[area])||FIELDS[f].cert;
+    return {mods,prac,c:cert(cc)};}
+  function routeHTML(f,area,hue){const r=route(f,area);if(!r.mods.length&&!r.prac.length)return '';
+    const all=[...r.mods,...r.prac],cont=all.find(i=>i.progress>0&&i.progress<100),here=cont||all.find(i=>!(i.progress>=100));
+    const ri=i=>'<button class="h-ri'+(i===here?' here':'')+'" onclick="'+go(i.id)+'">'+(i===here?'<span class="h-here">'+(cont?'Continue':'Start here')+'</span>':'')+img(art(i))+
+      '<span style="min-width:0"><b>'+esc(i.title)+'</b><small><span>'+esc(i.type)+'</span>'+dv(i)+'<span>'+time(i)+'</span></small></span>'+
+      '<span class="st">'+(i.progress>0?'<span>'+i.progress+'%</span><span class="h-ring" style="--p:'+i.progress+'"></span>':'<span class="msym" style="font-size:20px">chevron_right</span>')+'</span></button>';
+    const hrs=all.reduce((t,i)=>{const m=String(i.time).match(/(\d+)\s*(HR|HRS|WEEK|WEEKS|DAY|DAYS|MIN)/i);if(!m)return t;const u=m[2].toUpperCase();return t+(u.startsWith('HR')?+m[1]:u.startsWith('MIN')?m[1]/60:u.startsWith('DAY')?m[1]*8:m[1]*20);},0);
+    const c=r.c;
+    return '<div class="h-route" style="--h:'+hue+'"><div class="h-steps">'+
+      (r.mods.length?'<div class="h-phase"><span class="msym">menu_book</span>Learn · Academy</div>'+r.mods.map(ri).join(''):'')+
+      (r.prac.length?'<div class="h-phase"><span class="msym">terminal</span>Practice · Labs</div>'+r.prac.map(ri).join(''):'')+
+      (c?'<div class="h-phase"><span class="msym">workspace_premium</span>Prove · Certification</div><button class="h-ri exam" onclick="openCertPeek(\''+c.code+'\')">'+img(c.logo)+'<span><b>HTB '+c.code+' exam</b><small><span>Practical exam</span><span>'+esc(c.role)+'</span></small></span><span class="st"><span class="msym" style="font-size:20px">chevron_right</span></span></button>':'')+
+      '</div>'+
+      (c?'<aside class="h-aside"><div class="top"><span class="bl" style="background-image:url(\''+esc(c.logo)+'\')"></span>'+img(c.logo)+'</div><div class="bd"><span class="k">Where this route leads</span><b>HTB '+c.code+'</b><p>A hands-on exam that shows employers you can work as a '+esc(c.role)+'.</p>'+
+        '<ul><li><span class="msym">schedule</span>About '+Math.max(1,Math.round(hrs))+' hrs to finish this route</li><li><span class="msym">layers</span>'+all.length+' steps · '+r.mods.length+' Academy, '+r.prac.length+' Labs</li><li><span class="msym">verified</span>Certificate you can share</li></ul>'+
+        (here?'<button class="h-cta" onclick="'+go(here.id)+'">'+(cont?'Continue the route':'Start the route')+'</button>':'')+'<button class="alt" onclick="openCertPeek(\''+c.code+'\')">About the exam →</button></div></aside>':'')+
+      '</div>';}
   function step(n,label,icon,title,desc,meta,src,onclick){
     return '<button class="h-step" onclick="'+onclick+'"><div class="h-sa">'+(src?'<span class="bl" style="background-image:url(\''+esc(src)+'\')"></span>':'')+img(src)+
       '<span class="h-sn"><span class="msym">'+icon+'</span>'+n+' · '+label+'</span></div><div class="h-sb"><div class="h-st">'+esc(title)+'</div><div class="h-sd">'+desc+'</div><div class="h-sm">'+meta+'</div></div></button>';}
@@ -9820,15 +9893,14 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
         '<div class="h-roles">'+F.roles.map(r=>'<span>'+esc(r)+'</span>').join('')+'</div>'+
         '<div class="h-facts">'+facts.map(x=>'<div><b>'+cnt(x[0])+'</b>'+x[1]+'</div>').join('')+(c?'<div><b>'+c.code+'</b>certification</div>':'')+'</div></div>'+
         '<div class="h-hfan">'+fan(f,5).map(s=>img(s)).join('')+'</div></div>'+
+      '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Your route into '+(f==='purple'?'purple teaming':F.name.toLowerCase()+' security')+'</h2><p>Learn the theory, practise on live targets, then prove it. Follow it in order or jump in anywhere.</p></div></div>'+routeHTML(f,null,F.hue)+'</section>'+
       '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">What kind of '+(f==='purple'?'purple teaming':F.name.toLowerCase()+' work')+'?</h2><p>Each specialisation has its own starting points and paths.</p></div></div><div class="h-specs">'+
         F.specs.map(([n,p])=>{const it=pool.filter(i=>inArea(i,n)),av=it.filter(i=>i.avatar).sort(byRating).slice(0,4);
           return '<button class="h-spec" style="--h:'+(typeof AREA_HUE!=='undefined'&&AREA_HUE[n]!==undefined?AREA_HUE[n]:F.hue)+'" onclick="hArea(\''+q(n)+'\')"><span class="ic"><span class="msym">'+((typeof AREA_ICON!=='undefined'&&AREA_ICON[n])||'category')+'</span></span><b>'+esc(n)+'</b><p>'+p+'</p><span class="ft"><span class="av">'+av.map(i=>img(art(i))).join('')+'</span><span>'+it.length+' items</span></span></button>';}).join('')+'</div>'+
         (other.length?'<div class="h-more">'+other.map(n=>'<button onclick="hArea(\''+q(n)+'\')">'+esc(n)+'</button>').join('')+'</div>':'')+'</section>'+
       '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Start at your level</h2><p>Very Easy and Easy, best rated first.</p></div></div><div class="h-cards">'+[...start,...startFill].map(i=>card(i,F.hue)).join('')+'</div></section>'+
-      '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Learn → Practice → Prove</h2><p>How one skill grows from theory to a certificate.</p></div></div>'+journeyHTML(f)+'</section>'+
-      '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Where this leads</h2><p>Structured routes when you want more than one item.</p></div></div><div class="h-leads">'+
-        paths.map(p=>'<button class="h-lead" onclick="'+go(p.id)+'">'+img(art(p))+'<span><span class="k">Skill path · '+esc(time(p))+'</span><b>'+esc(p.title)+'</b><p>'+esc((p.learn||[])[0]||'A guided sequence of modules.')+'</p></span></button>').join('')+
-        (c?'<button class="h-lead" onclick="openCertPeek(\''+c.code+'\')">'+img(c.logo)+'<span><span class="k">Certification</span><b>HTB '+c.code+'</b><p>Prove you can work as a '+esc(c.role)+'.</p></span><span class="h-cta">See the exam</span></button>':'')+'</div></section>'+
+      (paths.length?'<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Prefer a guided path?</h2><p>A fixed sequence of modules, with progress tracked for you.</p></div></div><div class="h-leads">'+
+        paths.map(p=>'<button class="h-lead" onclick="'+go(p.id)+'">'+img(art(p))+'<span><span class="k">Skill path · '+esc(time(p))+' · '+esc(p.diff)+'</span><b>'+esc(p.title)+'</b><p>'+esc((p.learn||[])[0]||'A guided sequence of modules.')+'</p></span></button>').join('')+'</div></section>':'')+
       (eventBanner(f)?'<section class="h-sec" style="margin-top:44px">'+eventBanner(f)+'</section>':'');}
 
   function areaHub(f,n){const F=FIELDS[f],pool=fieldItems(f).filter(i=>inArea(i,n)),a=AREAS.find(x=>x.name===n)||{kids:[]};
@@ -9850,12 +9922,13 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
       '<div class="h-hero sm" style="--h:'+hue+'"><div><div class="h-eyebrow">'+F.name+' · Specialisation</div><h1 class="h-h1">'+esc(n)+'</h1><p class="h-lede">'+esc(about)+'</p>'+
         '<div class="h-facts">'+types.map(x=>'<div><b>'+x[1]+'</b>'+x[0].toLowerCase()+(x[1]>1?'s':'')+'</div>').join('')+(c?'<div><b>'+c.code+'</b>certification</div>':'')+'</div></div>'+
         '<div class="h-hfan">'+pool.filter(i=>i.avatar&&i.type!=='Module').sort(byRating).slice(0,5).map(i=>img(art(i))).join('')+'</div></div>'+
-      (topics.length?'<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Topics in '+esc(n)+'</h2><p>Go one level deeper, or jump straight to the results.</p></div></div><div class="h-topics">'+
-        topics.map(t=>'<button class="h-topic" onclick="openAreaTopic(\''+q(t.k)+'\')"><span><b>'+esc(t.k)+'</b><small>'+t.it.length+' item'+(t.it.length>1?'s':'')+'</small></span><span class="av">'+t.it.filter(i=>art(i)).slice(0,3).map(i=>img(art(i))).join('')+'</span></button>').join('')+'</div></section>':'')+
+      (topics.length?'<div class="h-chips" aria-label="Topics">'+topics.slice(0,S.allTopics?99:6).map(t=>'<button onclick="openAreaTopic(\''+q(t.k)+'\')">'+esc(t.k)+'<span>'+t.it.length+'</span></button>').join('')+(topics.length>6&&!S.allTopics?'<button onclick="event.stopPropagation();hAllTopics()" style="color:var(--muted)">+'+(topics.length-6)+' more</button>':'')+'</div>':'')+
+      (routeHTML(f,n,hue)?'<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Your route through '+esc(n)+'</h2><p>The shortest way from first lesson to certificate.</p></div></div>'+routeHTML(f,n,hue)+'</section>':'')+
       (start.length?'<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Start here</h2><p>The friendliest way into '+esc(n)+'.</p></div></div><div class="h-cards">'+start.map(i=>card(i,hue)).join('')+'</div></section>':'')+
-      (jr?'<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Learn → Practice → Prove</h2><p>One skill in '+esc(n)+', from theory to certificate.</p></div></div>'+jr+'</section>':'')+
+
       (pop.length?'<section class="h-sec"><div class="h-sh"><h2 class="h-h2">Most loved in '+esc(n)+'</h2><button class="h-link" onclick="openCategory(\''+q(n)+'\')">All '+pool.length+' <span class="msym">arrow_forward</span></button></div><div class="h-list">'+pop.map(row).join('')+'</div></section>':'');}
-  window.hArea=n=>{S.area=n;S.menu=false;const h='#/field/'+S.field+'/'+encodeURIComponent(n);if(location.hash!==h)history.pushState(null,'',h);renderH();window.scrollTo({top:0});};
+  window.hAllTopics=()=>{S.allTopics=true;renderH();};
+  window.hArea=n=>{S.allTopics=false;S.area=n;S.menu=false;const h='#/field/'+S.field+'/'+encodeURIComponent(n);if(location.hash!==h)history.pushState(null,'',h);renderH();window.scrollTo({top:0});};
   window.hField=f=>{S.field=f;S.area=null;S.menu=false;S.jf=null;const h=f?'#/field/'+f:'#/';if(location.hash!==h)history.pushState(null,'',h);renderH();window.scrollTo({top:0});};
   window.hJ=f=>{S.jf=f;renderH();};
   window.hMenu=e=>{e.stopPropagation();S.menu=!S.menu;renderH();};
