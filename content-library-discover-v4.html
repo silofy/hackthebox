@@ -9540,6 +9540,21 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 #libH .msym{font-family:'Material Symbols Outlined';font-weight:normal;line-height:1}
 #libH :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:8px}
 
+#libH .h-gm{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--panel);border:1px solid var(--line-l2);border-radius:14px;padding:16px}
+#libH .h-gm .gh{font-size:13px;color:var(--muted-2);margin:0 0 8px 4px}#libH .h-gm .gh span{font:12px var(--fm);margin-left:4px}
+#libH .h-gm .gl{display:grid;gap:6px}
+#libH .h-gm button{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1px solid transparent;border-radius:10px;padding:8px 10px;min-height:56px}
+#libH .h-gm button:hover{border-color:var(--line-2)}#libH .h-gm button[aria-selected=true]{border-color:var(--green)}
+#libH .h-gm img{width:40px;height:40px;border-radius:8px;object-fit:cover;flex:none}
+#libH .h-gm b{display:block;font-weight:500;font-size:14px}#libH .h-gm small{font-size:12px;color:var(--muted-2)}
+#libH .h-gm .msym{margin-left:auto;color:var(--green)}
+@media (max-width:900px){#libH .h-gm{grid-template-columns:1fr}}
+#libH .h-goal{display:flex;align-items:center;gap:10px;flex:none;align-self:center;background:var(--surface);border:1px solid var(--line-2);border-radius:12px;padding:6px 10px 6px 6px;text-align:left;transition:border-color .2s}
+#libH .h-goal:hover,#libH .h-goal[aria-expanded=true]{border-color:var(--green)}
+#libH .h-goal img{width:36px;height:36px;border-radius:8px;object-fit:cover}
+#libH .h-goal span{font-weight:500;font-size:14px}
+#libH .h-goal small{display:block;font-size:11.5px;font-weight:400;color:var(--muted-2)}
+#libH .h-goal .msym{font-size:20px;color:var(--muted)}
 #libH .h-persona{display:inline-flex;align-items:center;gap:4px;border:1px dashed var(--line-2);border-radius:999px;padding:4px;margin:0 0 20px;font-size:12.5px}
 #libH .h-persona span{color:var(--muted-2);padding:0 8px 0 10px}
 #libH .h-persona button{border:0;background:none;border-radius:999px;padding:6px 12px;color:var(--muted);font-size:12.5px}
@@ -9907,7 +9922,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
     const areas=new Set(mods.flatMap(m=>m.areas||[]));
     let prac=ITEMS.filter(i=>pTypes.includes(i.type)&&i.avatar&&ok(i)&&(f==='general'||inField(i,f))&&inA(i));
     prac=prac.sort((a,b)=>((b.areas||[]).some(x=>areas.has(x))-(a.areas||[]).some(x=>areas.has(x)))||(lv?dvn(b)-dvn(a):dvn(a)-dvn(b))||byRating(a,b)).slice(0,2);
-    const cc=(area&&typeof AREA_CERT!=='undefined'&&AREA_CERT[area])||FIELDS[f].cert;
+    const cc=(lv&&S.goal)||(area&&typeof AREA_CERT!=='undefined'&&AREA_CERT[area])||FIELDS[f].cert;
     return {mods,prac,c:cert(cc)};}
   function routeHTML(f,area,hue,lv){const r=route(f,area,lv);if(!r.mods.length&&!r.prac.length)return '';
     const all=[...r.mods,...r.prac],cont=all.find(i=>i.progress>0&&i.progress<100),here=cont||all.find(i=>!(i.progress>=100));
@@ -9943,6 +9958,9 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
         (j.shared?'<span class="why"><span class="msym">link</span>Chosen because both cover '+esc(j.shared)+'</span>':'')+
       '</div></div>';}
 
+  function goalMenu(cur){const grp=[['offensive','Offensive'],['defensive','Defensive'],['general','General']];
+    return '<div class="h-gm" role="listbox" aria-label="Choose a certification goal">'+grp.map(([k,n])=>{const cs=CERTS.filter(x=>x.field===k);if(!cs.length)return '';
+      return '<div class="g"><div class="gh">'+n+' <span>'+cs.length+'</span></div><div class="gl">'+cs.map(x=>'<button role="option" aria-selected="'+(cur&&cur.code===x.code)+'" onclick="hGoal(&#39;'+x.code+'&#39;)"><img alt="" src="'+esc(x.logo)+'"><span><b>HTB '+x.code+'</b><small>'+esc(x.role)+(x.modules?' · '+x.modules+' modules':'')+'</small></span>'+(cur&&cur.code===x.code?'<span class="msym">check</span>':'')+'</button>').join('')+'</div></div>';}).join('')+'</div>';}
   function cont(){const it=ITEMS.filter(i=>i.progress>0&&i.progress<100).sort((a,b)=>b.progress-a.progress).slice(0,4);
     if(!it.length)return '';
     const f=it[0],rest=it.slice(1),fh=(typeof hueOfItem==='function'&&hueOfItem(f))??({offensive:355,defensive:215,general:168}[f.cat]??200);
@@ -9993,11 +10011,11 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
         journeyHTML(jf)+'</section>'+
       '<section class="h-sec">'+eventBanner()+'</section>'+newsec;
     const act=ITEMS.filter(i=>i.progress>0),cnt={};act.forEach(i=>{if(i.cat!=='general')cnt[i.cat]=(cnt[i.cat]||0)+1;});
-    const gf=S.goal||Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||guess,c=cert(FIELDS[gf].cert);
+    const af=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||guess,c=cert(S.goal||FIELDS[af].cert),gf=(c&&c.field!=='general'?c.field:null)||af,ga=c&&typeof AREA_CERT!=='undefined'?Object.keys(AREA_CERT).find(k=>AREA_CERT[k]===c.code&&fieldItems(gf).some(i=>inArea(i,k))):null;
     return persona+cont()+
-      '<section class="h-sec" style="margin-top:8px"><div class="h-sh"><div><h2 class="h-h2">Next on your way to '+(c?'HTB '+c.code:'your goal')+'</h2><p>'+(S.goal?'Your chosen goal.':'Your recent activity points towards '+(c?'HTB '+c.code:'this')+'.')+' Easy and Medium picks you haven’t started. <button class="h-link" style="display:inline;padding:0;font-size:inherit" onclick="hGoalMenu()">'+(S.goal?'Change goal':'Not your goal? Change')+'</button></p>'+
-        (S.goalMenu?'<div class="h-seg" role="group" aria-label="Goal" style="margin-top:12px">'+['offensive','defensive','general'].map(f=>{const x=cert(FIELDS[f].cert);return x?'<button aria-pressed="'+(gf===f)+'" onclick="hGoal(&#39;'+f+'&#39;)">HTB '+x.code+' · '+esc(x.role)+'</button>':'';}).join('')+'</div>':'')+
-      '</div></div>'+routeHTML(gf,null,FIELDS[gf].hue,true)+'</section>'+
+      '<section class="h-sec" style="margin-top:8px"><div class="h-sh"><div><h2 class="h-h2">Next on your way to '+(c?'HTB '+c.code:'your goal')+'</h2><p>'+(S.goal?'Your chosen goal.':'Your recent activity points towards '+(c?'HTB '+c.code:'this')+'.')+' Easy and Medium picks you haven’t started.</p>'+
+        (S.goalMenu?goalMenu(c):'')+
+      '</div><button class="h-goal" aria-expanded="'+!!S.goalMenu+'" onclick="hGoalMenu()">'+(c?'<img alt="" src="'+esc(c.logo)+'">':'')+'<span><small>'+(S.goal?'Your goal':'Suggested goal')+'</small>HTB '+(c?c.code:'')+'</span><span class="msym">expand_more</span></button></div>'+routeHTML(gf,ga||null,FIELDS[gf].hue,true)+'</section>'+
       '<section class="h-sec">'+eventBanner()+'</section>'+
       '<section class="h-sec"><div class="h-sh"><h2 class="h-h2">Explore other fields</h2></div><div class="h-doors sm">'+ORDER.filter(f=>f!==guess).map(door).join('')+'</div></section>'+
       newsec;}
