@@ -9867,8 +9867,8 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
     const jf=S.jf||guess;
     const fresh=ITEMS.filter(i=>art(i)&&!(i.progress>0)).sort((a,b)=>(a.added||999)-(b.added||999)).slice(0,6);
     return cont()+
-      '<div class="h-eyebrow">Library · '+ITEMS.length+' things to learn and hack</div><h1 class="h-h1">What do you want to get good at?</h1><p class="h-lede">Pick a side to explore. Each one shows you where to start, how skills connect, and where they lead.</p>'+
-      '<div class="h-doors">'+ORDER.map(door).join('')+'</div>'+
+      '<h1 class="h-h2" style="margin-top:8px">What do you want to get good at?</h1>'+
+      '<div class="h-doors" style="margin-top:16px">'+ORDER.map(door).join('')+'</div>'+
       '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Your first step</h2><p>Learn it, practise it, prove it — three real pieces of content that build on each other.</p></div>'+
         '<div class="h-seg" role="group" aria-label="Field">'+ORDER.map(f=>'<button aria-pressed="'+(jf===f)+'" onclick="hJ(\''+f+'\')">'+FIELDS[f].name+'</button>').join('')+'</div></div>'+
         (jf===guess&&!S.jf&&ints.length?'<div style="margin:-4px 0 16px"><span class="h-why"><span class="msym">auto_awesome</span>Because you picked '+esc(ints.slice(0,2).join(' and '))+(exp?' · '+esc(exp):'')+'</span></div>':'')+
