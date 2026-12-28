@@ -9677,6 +9677,18 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 #libH .h-lead p{margin:0;font-size:13.5px;color:var(--muted)}
 #libH .h-cta{margin-left:auto;align-self:center;background:var(--green);color:var(--green-ink)!important;border:0;border-radius:10px;padding:11px 18px;font-weight:500;font-size:14px;white-space:nowrap}
 
+#libH .h-topics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#libH .h-topic{display:flex;align-items:center;gap:14px;text-align:left;border:1px solid var(--line-l2);background:var(--surface);border-radius:12px;padding:14px 16px;min-height:64px;transition:border-color .2s}
+#libH .h-topic:hover{border-color:var(--line-2)}
+#libH .h-topic b{font-weight:500;font-size:15px;display:block}
+#libH .h-topic small{font-size:12.5px;color:var(--muted-2)}
+#libH .h-topic .av{margin-left:auto;display:flex}
+#libH .h-topic .av img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--surface);margin-left:-9px;background:var(--surface-2)}
+#libH .h-hero.sm{padding:32px 36px;grid-template-columns:1.5fr 1fr}
+#libH .h-hero.sm .h-hfan{height:170px}
+#libH .h-hero.sm .h-hfan img{transform:scale(.8)}
+@media (max-width:1100px){#libH .h-topics{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){#libH .h-topics{grid-template-columns:1fr}#libH .h-hero.sm{padding:24px}}
 @media (max-width:1100px){
   #libH .h-doors,#libH .h-specs{grid-template-columns:1fr 1fr}
   #libH .h-hero{grid-template-columns:1fr}#libH .h-hfan{display:none}
@@ -9711,7 +9723,7 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
     purple:{name:'Purple Team',hue:272,icon:'join_inner',purpose:'See both sides — run the attack, then hunt for it in the logs.',roles:['Detection Engineer','Threat Hunter','Purple Teamer'],cert:'CDSA',
       specs:[['Enterprise Network','Attack Active Directory, then learn what it leaves behind.'],['Security Operations','Turn attacker behaviour into detections.'],['Threat Intelligence','Map real adversary techniques to what you can see.'],['Incident Response','Respond to the attacks you just ran.']]},
     general:{name:'General',hue:168,icon:'school',purpose:'The foundations every path assumes — networking, Linux, Windows and scripting.',roles:['Junior Analyst','IT to Security','Student'],cert:'CJCA',
-      specs:[['Enterprise Network','How networks, protocols and services fit together.'],['Person','Programming and documentation skills for security work.'],['Web Application','How the web works before you try to break it.'],['Security Operations','What a defender actually watches all day.']]}
+      specs:[['Enterprise Network','How networks, protocols and services fit together.'],['Person','Programming and documentation skills for security work.'],['Web Application','How the web works before you try to break it.'],['Vulnerability Assessment','Spot weak configurations, then learn how they get abused.']]}
   };
   const ORDER=['offensive','defensive','purple','general'];
   const S={field:null,jf:null,menu:false};
@@ -9741,18 +9753,19 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
 
   /* Learn → Practice → Prove, derived from real metadata: the practice item
      must share an area of interest with the module, so the link is explainable. */
-  function journey(f){
-    const pool=fieldItems(f);
+  function journey(f,area){
+    const inA=i=>!area||inArea(i,area);
+    const pool=fieldItems(f).filter(inA);
     const practiceTypes=f==='defensive'?['Sherlock']:f==='general'?['Machine','Sherlock']:['Machine'];
     const mods=pool.filter(i=>i.type==='Module'&&art(i)&&dvn(i)<=2).sort(byRating);
-    const prac=ITEMS.filter(i=>practiceTypes.includes(i.type)&&i.avatar&&dvn(i)<=2&&(f==='general'||inField(i,f))).sort(byRating);
+    const prac=ITEMS.filter(i=>practiceTypes.includes(i.type)&&i.avatar&&dvn(i)<=2&&(f==='general'||inField(i,f))&&inA(i)).sort(byRating);
     for(const m of mods){const p=prac.find(x=>(x.areas||[]).some(a=>(m.areas||[]).includes(a)));
       if(p){const shared=(p.areas||[]).find(a=>(m.areas||[]).includes(a));return {m,p,shared,c:cert(FIELDS[f].cert)};}}
     return {m:mods[0],p:prac[0],shared:null,c:cert(FIELDS[f].cert)};}
   function step(n,label,icon,title,desc,meta,src,onclick){
     return '<button class="h-step" onclick="'+onclick+'"><div class="h-sa">'+(src?'<span class="bl" style="background-image:url(\''+esc(src)+'\')"></span>':'')+img(src)+
       '<span class="h-sn"><span class="msym">'+icon+'</span>'+n+' · '+label+'</span></div><div class="h-sb"><div class="h-st">'+esc(title)+'</div><div class="h-sd">'+desc+'</div><div class="h-sm">'+meta+'</div></div></button>';}
-  function journeyHTML(f){const j=journey(f),F=FIELDS[f];if(!j.m||!j.p)return '';
+  function journeyHTML(f,area){const j=journey(f,area),F=FIELDS[f];if(!j.m||!j.p)return '';
     return '<div class="h-jrn" style="--h:'+F.hue+'">'+
       step('01','Learn','menu_book',j.m.title,'Academy module. '+esc((j.m.learn||[])[0]||'Build the theory first.'),'<span>Module</span>'+dv(j.m)+'<span>'+time(j.m)+'</span>',art(j.m),go(j.m.id))+
       step('02','Practice','terminal',j.p.title,'Labs '+esc(j.p.type.toLowerCase())+'. Use it on a live target.','<span>'+esc(j.p.type)+'</span>'+dv(j.p)+'<span>'+time(j.p)+'</span>',art(j.p),go(j.p.id))+
@@ -9809,8 +9822,8 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
         '<div class="h-hfan">'+fan(f,5).map(s=>img(s)).join('')+'</div></div>'+
       '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">What kind of '+(f==='purple'?'purple teaming':F.name.toLowerCase()+' work')+'?</h2><p>Each specialisation has its own starting points and paths.</p></div></div><div class="h-specs">'+
         F.specs.map(([n,p])=>{const it=pool.filter(i=>inArea(i,n)),av=it.filter(i=>i.avatar).sort(byRating).slice(0,4);
-          return '<button class="h-spec" style="--h:'+(typeof AREA_HUE!=='undefined'&&AREA_HUE[n]!==undefined?AREA_HUE[n]:F.hue)+'" onclick="openCategory(\''+q(n)+'\')"><span class="ic"><span class="msym">'+((typeof AREA_ICON!=='undefined'&&AREA_ICON[n])||'category')+'</span></span><b>'+esc(n)+'</b><p>'+p+'</p><span class="ft"><span class="av">'+av.map(i=>img(art(i))).join('')+'</span><span>'+it.length+' items</span></span></button>';}).join('')+'</div>'+
-        (other.length?'<div class="h-more">'+other.map(n=>'<button onclick="openCategory(\''+q(n)+'\')">'+esc(n)+'</button>').join('')+'</div>':'')+'</section>'+
+          return '<button class="h-spec" style="--h:'+(typeof AREA_HUE!=='undefined'&&AREA_HUE[n]!==undefined?AREA_HUE[n]:F.hue)+'" onclick="hArea(\''+q(n)+'\')"><span class="ic"><span class="msym">'+((typeof AREA_ICON!=='undefined'&&AREA_ICON[n])||'category')+'</span></span><b>'+esc(n)+'</b><p>'+p+'</p><span class="ft"><span class="av">'+av.map(i=>img(art(i))).join('')+'</span><span>'+it.length+' items</span></span></button>';}).join('')+'</div>'+
+        (other.length?'<div class="h-more">'+other.map(n=>'<button onclick="hArea(\''+q(n)+'\')">'+esc(n)+'</button>').join('')+'</div>':'')+'</section>'+
       '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Start at your level</h2><p>Very Easy and Easy, best rated first.</p></div></div><div class="h-cards">'+[...start,...startFill].map(i=>card(i,F.hue)).join('')+'</div></section>'+
       '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Learn → Practice → Prove</h2><p>How one skill grows from theory to a certificate.</p></div></div>'+journeyHTML(f)+'</section>'+
       '<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Where this leads</h2><p>Structured routes when you want more than one item.</p></div></div><div class="h-leads">'+
@@ -9818,12 +9831,37 @@ body.lib-h #view-catalog > :not(#libH){display:none!important}
         (c?'<button class="h-lead" onclick="openCertPeek(\''+c.code+'\')">'+img(c.logo)+'<span><span class="k">Certification</span><b>HTB '+c.code+'</b><p>Prove you can work as a '+esc(c.role)+'.</p></span><span class="h-cta">See the exam</span></button>':'')+'</div></section>'+
       (eventBanner(f)?'<section class="h-sec" style="margin-top:44px">'+eventBanner(f)+'</section>':'');}
 
-  window.hField=f=>{S.field=f;S.menu=false;S.jf=null;const h=f?'#/field/'+f:'#/';if(location.hash!==h)history.pushState(null,'',h);renderH();window.scrollTo({top:0});};
+  function areaHub(f,n){const F=FIELDS[f],pool=fieldItems(f).filter(i=>inArea(i,n)),a=AREAS.find(x=>x.name===n)||{kids:[]};
+    const hue=(typeof AREA_HUE!=='undefined'&&AREA_HUE[n]!==undefined)?AREA_HUE[n]:F.hue;
+    const about=(typeof AREA_ABOUT!=='undefined'&&AREA_ABOUT[n])||(F.specs.find(x=>x[0]===n)||[])[1]||'';
+    const cc=(typeof AREA_CERT!=='undefined'&&AREA_CERT[n])||F.cert,c=cert(cc);
+    const evIds=(typeof HOME_SEASONALS!=='undefined'?HOME_SEASONALS:[]).map(e=>e.id);
+    const topics=a.kids.map(k=>({k,it:pool.filter(i=>(i.areas||[]).includes(k))})).filter(t=>t.it.length).sort((x,y)=>y.it.length-x.it.length);
+    const start=pool.filter(i=>!evIds.includes(i.id)&&dvn(i)<=1&&art(i)).sort(byRating).slice(0,3);
+    const pop=pool.filter(i=>art(i)&&!start.includes(i)).sort(byRating).slice(0,6);
+    const specs=[...F.specs.map(x=>x[0]),...AREAS.map(x=>x.name).filter(x=>!F.specs.some(y=>y[0]===x)&&fieldItems(f).some(i=>inArea(i,x)))];
+    const types=['Module','Machine','Sherlock','Challenge','Pro Lab','Mini Pro Lab'].map(t=>[t,pool.filter(i=>i.type===t).length]).filter(x=>x[1]).slice(0,3);
+    const jr=journeyHTML(f,n);
+    return '<div class="h-bar"><div class="h-crumb"><button onclick="hField(null)"><span class="msym" style="font-size:18px">arrow_back</span>Library</button><span class="sep">/</span>'+
+        '<button onclick="hField(\''+f+'\')">'+F.name+'</button><span class="sep">/</span>'+
+        '<span class="h-menu"><button class="cur" onclick="hMenu(event)" aria-haspopup="true" aria-expanded="'+S.menu+'">'+esc(n)+'<span class="msym" style="font-size:18px">expand_more</span></button><span class="h-pop'+(S.menu?' open':'')+'">'+
+        specs.map(k=>'<button style="--h:'+((typeof AREA_HUE!=='undefined'&&AREA_HUE[k]!==undefined)?AREA_HUE[k]:F.hue)+'" onclick="hArea(\''+q(k)+'\')"><span class="dot"></span>'+esc(k)+'<span style="margin-left:auto;color:var(--muted-2);font-size:12px">'+fieldItems(f).filter(i=>inArea(i,k)).length+'</span></button>').join('')+'</span></span></div>'+
+        '<div class="h-seg"><button aria-pressed="true">Discover</button><button aria-pressed="false" onclick="openCategory(\''+q(n)+'\')">All content ('+pool.length+')</button></div></div>'+
+      '<div class="h-hero sm" style="--h:'+hue+'"><div><div class="h-eyebrow">'+F.name+' · Specialisation</div><h1 class="h-h1">'+esc(n)+'</h1><p class="h-lede">'+esc(about)+'</p>'+
+        '<div class="h-facts">'+types.map(x=>'<div><b>'+x[1]+'</b>'+x[0].toLowerCase()+(x[1]>1?'s':'')+'</div>').join('')+(c?'<div><b>'+c.code+'</b>certification</div>':'')+'</div></div>'+
+        '<div class="h-hfan">'+pool.filter(i=>i.avatar&&i.type!=='Module').sort(byRating).slice(0,5).map(i=>img(art(i))).join('')+'</div></div>'+
+      (topics.length?'<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Topics in '+esc(n)+'</h2><p>Go one level deeper, or jump straight to the results.</p></div></div><div class="h-topics">'+
+        topics.map(t=>'<button class="h-topic" onclick="openAreaTopic(\''+q(t.k)+'\')"><span><b>'+esc(t.k)+'</b><small>'+t.it.length+' item'+(t.it.length>1?'s':'')+'</small></span><span class="av">'+t.it.filter(i=>art(i)).slice(0,3).map(i=>img(art(i))).join('')+'</span></button>').join('')+'</div></section>':'')+
+      (start.length?'<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Start here</h2><p>The friendliest way into '+esc(n)+'.</p></div></div><div class="h-cards">'+start.map(i=>card(i,hue)).join('')+'</div></section>':'')+
+      (jr?'<section class="h-sec"><div class="h-sh"><div><h2 class="h-h2">Learn → Practice → Prove</h2><p>One skill in '+esc(n)+', from theory to certificate.</p></div></div>'+jr+'</section>':'')+
+      (pop.length?'<section class="h-sec"><div class="h-sh"><h2 class="h-h2">Most loved in '+esc(n)+'</h2><button class="h-link" onclick="openCategory(\''+q(n)+'\')">All '+pool.length+' <span class="msym">arrow_forward</span></button></div><div class="h-list">'+pop.map(row).join('')+'</div></section>':'');}
+  window.hArea=n=>{S.area=n;S.menu=false;const h='#/field/'+S.field+'/'+encodeURIComponent(n);if(location.hash!==h)history.pushState(null,'',h);renderH();window.scrollTo({top:0});};
+  window.hField=f=>{S.field=f;S.area=null;S.menu=false;S.jf=null;const h=f?'#/field/'+f:'#/';if(location.hash!==h)history.pushState(null,'',h);renderH();window.scrollTo({top:0});};
   window.hJ=f=>{S.jf=f;renderH();};
   window.hMenu=e=>{e.stopPropagation();S.menu=!S.menu;renderH();};
   document.addEventListener('click',()=>{if(S.menu){S.menu=false;renderH();}});
-  window.addEventListener('popstate',()=>{const m=location.hash.match(/#\/field\/(\w+)/);S.field=m&&FIELDS[m[1]]?m[1]:null;if(document.body.classList.contains('lib-h'))renderH();});
-  window.renderH=function(){const host=document.getElementById('libH');if(!host)return;host.innerHTML=S.field?hub(S.field):home();};
+  window.addEventListener('popstate',()=>{const m=location.hash.match(/#\/field\/(\w+)(?:\/([^/]+))?/);S.field=m&&FIELDS[m[1]]?m[1]:null;S.area=S.field&&m[2]?decodeURIComponent(m[2]):null;if(document.body.classList.contains('lib-h'))renderH();});
+  window.renderH=function(){const host=document.getElementById('libH');if(!host)return;host.innerHTML=S.field?(S.area?areaHub(S.field,S.area):hub(S.field)):home();};
 })();
 </script>
 </body>
